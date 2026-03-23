@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palraj Engineering & Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-soft: #f7f8fa;
+            --ink: #101114;
+            --ink-soft: #3a3d45;
+            --line: #e7e8ec;
+            --card: #ffffff;
+            --accent: #111111;
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            color: var(--ink);
+            background: radial-gradient(circle at top right, #f3f6ff 0%, #ffffff 45%), var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: min(1160px, 92vw);
+            margin: 0 auto;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .brand {
+            font-family: "Fraunces", serif;
+            font-size: 1.25rem;
+            letter-spacing: 0.4px;
+            color: var(--ink);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.3rem;
+        }
+
+        .nav-links a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.93rem;
+        }
+
+        .nav-links a:hover {
+            color: #000;
+        }
+
+        .btn {
+            border: 1.5px solid #111;
+            border-radius: 999px;
+            padding: 0.72rem 1.25rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: #111;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #000;
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.16);
+        }
+
+        .btn-ghost {
+            color: #111;
+            background: #fff;
+        }
+
+        .btn-ghost:hover {
+            transform: translateY(-2px);
+            background: #111;
+            color: #fff;
+        }
+
+        section {
+            padding: 5.7rem 0;
+        }
+
+        #home {
+            padding-top: 9rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-copy h1 {
+            font-family: "Fraunces", serif;
+            font-size: clamp(2.2rem, 4.5vw, 4rem);
+            line-height: 1.07;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .hero-copy p {
+            color: var(--ink-soft);
+            margin-bottom: 1.5rem;
+            font-size: clamp(1rem, 1.7vw, 1.16rem);
+            max-width: 55ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 0.9rem;
+            box-shadow: 0 22px 42px rgba(25, 36, 54, 0.12);
+            transition: transform 0.25s ease;
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .hero-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 0.35rem 0.2rem;
+            gap: 1rem;
+        }
+
+        .hero-caption h3 {
+            font-size: 1.05rem;
+            line-height: 1.3;
+        }
+
+        .tag {
+            border: 1px solid #d7d9df;
+            border-radius: 999px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-title h2 {
+            font-family: "Fraunces", serif;
+            font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+            color: #000;
+        }
+
+        .section-title p {
+            max-width: 52ch;
+            color: var(--ink-soft);
+            font-size: 0.98rem;
+        }
+
+        .about-wrap {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 1.4rem;
+        }
+
+        .about-wrap img {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .about-copy h3 {
+            margin-bottom: 0.65rem;
+            color: #000;
+            font-size: 1.2rem;
+        }
+
+        .about-copy p {
+            color: var(--ink-soft);
+            margin-bottom: 0.95rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .service {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.05);
+            transition: transform 0.26s ease, box-shadow 0.26s ease;
+        }
+
+        .service:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 28px rgba(0, 0, 0, 0.09);
+        }
+
+        .service h3 {
+            margin-bottom: 0.6rem;
+            color: #000;
+        }
+
+        .service p {
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+
+        .deep-dive-head {
+            margin-bottom: 1.3rem;
+            padding: 1rem 1.1rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        .deep-dive-head h3 {
+            font-family: "Fraunces", serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.35rem;
+            color: #000;
+        }
+
+        .deep-dive-head p {
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+        }
+
+        .photo {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 0.72rem;
+            cursor: pointer;
+            box-shadow: 0 9px 18px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transform-style: preserve-3d;
+        }
+
+        .photo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo.large {
+            grid-column: span 8;
+        }
+
+        .photo.small {
+            grid-column: span 4;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .photo.large img {
+            height: 360px;
+        }
+
+        .photo h4 {
+            margin-top: 0.75rem;
+            font-size: 0.98rem;
+            color: #000;
+        }
+
+        .photo p {
+            color: var(--ink-soft);
+            font-size: 0.88rem;
+            margin-top: 0.15rem;
+        }
+
+        .contact-panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.06);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            align-items: start;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: grid;
+            gap: 0.82rem;
+            margin-bottom: 1.05rem;
+        }
+
+        .contact-list li {
+            color: #17181d;
+            font-size: 0.95rem;
+        }
+
+        .contact-list a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            padding: 2rem 0 2.5rem;
+            border-top: 1px solid var(--line);
+            margin-top: 1rem;
+            text-align: center;
+            color: #5a5d67;
+            font-size: 0.92rem;
+            background: #fff;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.96);
+            display: none;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-body {
+            width: min(980px, 95vw);
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .lightbox-body img {
+            width: 100%;
+            height: min(68vh, 620px);
+            object-fit: cover;
+            display: block;
+        }
+
+        .lightbox-meta {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .lightbox-title {
+            font-weight: 700;
+            color: #000;
+        }
+
+        .close-btn {
+            background: #111;
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 0.56rem 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid,
+            .about-wrap,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card img {
+                height: 340px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .photo.large,
+            .photo.small {
+                grid-column: auto;
+            }
+
+            .photo.large img {
+                height: 250px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .nav-links {
+                display: none;
+            }
+
+            .brand {
+                font-size: 1.05rem;
+            }
+
+            #home {
+                padding-top: 7.8rem;
+            }
+
+            section {
+                padding: 4.8rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-wrap">
+            <div class="brand">Palraj Engineering & Design</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#deep-dive">Deep Dive</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="reveal">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1>Precise 3D Planning for Modern Architecture</h1>
+                    <p>Specializing in approvals and architectural design in Madurai. Clean engineering process, clear drawings, and strong execution from first sketch to final approval.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#deep-dive">View Deep Dive</a>
+                        <a class="btn btn-ghost" href="#contact">Contact Team</a>
+                    </div>
+                </div>
+
+                <article class="hero-card tilt-card">
+                    <img src="images/total architech.jpeg" alt="Total Architecture Master Design">
+                    <div class="hero-caption">
+                        <h3>Total Architecture Master Design</h3>
+                        <span class="tag">Featured</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Us</h2>
+                    <p>PALRAJ ENGINEERING & DESIGN delivers precise 3D planning, architectural design, and approvals with a practical and transparent workflow.</p>
+                </div>
+
+                <div class="about-wrap">
+                    <img src="images/house 3d 2.jpeg" alt="Modern 3D house concept">
+                    <div class="about-copy">
+                        <h3>Precise 3D Planning</h3>
+                        <p>We specialize in bringing modern living to life. Based in Madurai, we offer expert architectural design and detailed 3D planning tailored to exact needs.</p>
+                        <p>From first sketch to final government approvals, every structure is built on trust, measurable engineering, and design clarity.</p>
+                        <a class="btn btn-ghost" href="#services">Explore Services</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                    <p>Clear documentation, efficient approvals, and on-site support for reliable project delivery.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service tilt-card">
+                        <h3>Architecture</h3>
+                        <p>Detailed 2D and 3D floor plans designed for modern living and structural practicality.</p>
+                    </article>
+                    <article class="service tilt-card">
+                        <h3>Approvals</h3>
+                        <p>Expert assistance with building and land approval processes, including authority-ready documentation.</p>
+                    </article>
+                    <article class="service tilt-card">
+                        <h3>Site Visit</h3>
+                        <p>On-site measurement, layout validation, and workforce coordination in Madurai and nearby areas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="deep-dive" class="reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Architecture Deep Dive</h2>
+                    <p>Gallery from your local image folder. The first image is highlighted as the full architecture concept.</p>
+                </div>
+
+                <div class="deep-dive-head">
+                    <h3>Featured Concept: Total Architecture Master Design</h3>
+                    <p>This lead concept defines the material language, massing, and practical footprint that guide the rest of the project set.</p>
+                </div>
+
+                <div class="gallery">
+                    <article class="photo large tilt-card" data-title="Total Architecture Master Design" data-src="images/total architech.jpeg">
+                        <img src="images/total architech.jpeg" alt="Total Architecture Master Design">
+                        <h4>Total Architecture Master Design</h4>
+                        <p>Primary reference elevation and complete architecture identity.</p>
+                    </article>
+
+                    <article class="photo small tilt-card" data-title="3D Structural Layout" data-src="images/house 3d.jpeg">
+                        <img src="images/house 3d.jpeg" alt="3D Structural Layout">
+                        <h4>3D Structural Layout</h4>
+                        <p>Structure-focused massing and practical proportions.</p>
+                    </article>
+
+                    <article class="photo small tilt-card" data-title="Foundation Layout" data-src="images/frame work.jpeg">
+                        <img src="images/frame work.jpeg" alt="Foundation Layout">
+                        <h4>Foundation Layout</h4>
+                        <p>Frame and footing guidance for execution accuracy.</p>
+                    </article>
+
+                    <article class="photo small tilt-card" data-title="CAD Applications" data-src="images/cad application.jpeg">
+                        <img src="images/cad application.jpeg" alt="CAD Applications">
+                        <h4>CAD Applications</h4>
+                        <p>Detailed digital modeling and CAD output workflow.</p>
+                    </article>
+
+                    <article class="photo small tilt-card" data-title="2D Planning" data-src="images/house 2d.jpeg">
+                        <img src="images/house 2d.jpeg" alt="2D Planning">
+                        <h4>2D Planning</h4>
+                        <p>Clear plan-level drawing for approvals and site teams.</p>
+                    </article>
+
+                    <article class="photo small tilt-card" data-title="Modern House View" data-src="images/house 3d 2.jpeg">
+                        <img src="images/house 3d 2.jpeg" alt="Modern House View">
+                        <h4>Modern House View</h4>
+                        <p>Exterior rendering with balanced material palette.</p>
+                    </article>
+
+                    <article class="photo small tilt-card" data-title="Building Plan" data-src="images/building plan.jpeg">
+                        <img src="images/building plan.jpeg" alt="Building Plan">
+                        <h4>Building Plan</h4>
+                        <p>Consolidated plan package for development review.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="reveal">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Quick response channels for project inquiries, site support, and approvals.</p>
+                </div>
+
+                <div class="contact-panel">
+                    <div class="contact-grid">
+                        <div>
+                            <ul class="contact-list">
+                                <li><strong>Visit Our Office:</strong> 2/47, Keela Street, Thirupparankundram, Madurai</li>
+                                <li><strong>Call Us:</strong> <a href="tel:+918124181613">81241 81613</a> | <a href="tel:+918428827979">84288 27979</a></li>
+                                <li><strong>Email:</strong> <a href="mailto:palrajp434@gmail.com">palrajp434@gmail.com</a></li>
+                            </ul>
+                            <div class="contact-actions">
+                                <a class="btn btn-primary" href="https://wa.me/918124181613?text=I%20like%20your%203D%20solution.%20I%20would%20like%20to%20discuss%20my%20project." target="_blank" rel="noreferrer">Message on WhatsApp</a>
+                                <a class="btn btn-ghost" href="mailto:palrajp434@gmail.com">Email Us</a>
+                            </div>
+                        </div>
+                        <article class="photo tilt-card" data-title="Architecture Site View" data-src="images/house 3d.jpeg">
+                            <img src="images/house 3d.jpeg" alt="Architecture site view">
+                            <h4>Project Support View</h4>
+                            <p>Click image to inspect in full-screen mode.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">© 2026 Palraj Engineering & Design Solutions. All Rights Reserved.</div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-body">
+            <img id="lightboxImage" src="" alt="Expanded architecture preview">
+            <div class="lightbox-meta">
+                <p class="lightbox-title" id="lightboxTitle"></p>
+                <button class="close-btn" id="closeLightbox">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const revealItems = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach((item) => observer.observe(item));
+
+        // Lightweight tilt effect for a soft 3D feel on cards.
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        tiltCards.forEach((card) => {
+            card.addEventListener('mousemove', (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+                const rotateY = ((x / rect.width) - 0.5) * 8;
+                const rotateX = ((y / rect.height) - 0.5) * -8;
+                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const closeLightbox = document.getElementById('closeLightbox');
+        const clickablePhotos = document.querySelectorAll('.photo');
+
+        clickablePhotos.forEach((item) => {
+            item.addEventListener('click', () => {
+                const src = item.getAttribute('data-src');
+                const title = item.getAttribute('data-title');
+                lightboxImage.src = src;
+                lightboxTitle.textContent = title;
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        closeLightbox.addEventListener('click', () => {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+        });
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+            }
+        });
+    </script>
+</body>
